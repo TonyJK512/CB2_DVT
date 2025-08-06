@@ -1,0 +1,408 @@
+/*
+ * Copyright (c) 2020 Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ */
+
+#include "board.h"
+
+//*****************************************************************************
+//
+// Board Configurations
+// Initializes the rest of the modules. 
+// Call this function in your application if you wish to do all module 
+// initialization.
+// If you wish to not use some of the initializations, instead of the 
+// Board_init use the individual Module_inits
+//
+//*****************************************************************************
+void Board_init()
+{
+	EALLOW;
+
+	PinMux_init();
+	SYNC_init();
+	EPWM_init();
+	GPIO_init();
+
+	EDIS;
+}
+
+//*****************************************************************************
+//
+// PINMUX Configurations
+//
+//*****************************************************************************
+void PinMux_init()
+{
+	//
+	// PinMux for modules assigned to CPU1
+	//
+	
+	//
+	// EPWM1 -> LLC_PWM1_PWM3 Pinmux
+	//
+	GPIO_setPinConfig(LLC_PWM1_PWM3_EPWMA_PIN_CONFIG);
+	GPIO_setPadConfig(LLC_PWM1_PWM3_EPWMA_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(LLC_PWM1_PWM3_EPWMA_GPIO, GPIO_QUAL_SYNC);
+
+	GPIO_setPinConfig(LLC_PWM1_PWM3_EPWMB_PIN_CONFIG);
+	GPIO_setPadConfig(LLC_PWM1_PWM3_EPWMB_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(LLC_PWM1_PWM3_EPWMB_GPIO, GPIO_QUAL_SYNC);
+
+	//
+	// EPWM2 -> LLC_PWM2_PWM4 Pinmux
+	//
+	GPIO_setPinConfig(LLC_PWM2_PWM4_EPWMA_PIN_CONFIG);
+	GPIO_setPadConfig(LLC_PWM2_PWM4_EPWMA_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(LLC_PWM2_PWM4_EPWMA_GPIO, GPIO_QUAL_SYNC);
+
+	GPIO_setPinConfig(LLC_PWM2_PWM4_EPWMB_PIN_CONFIG);
+	GPIO_setPadConfig(LLC_PWM2_PWM4_EPWMB_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(LLC_PWM2_PWM4_EPWMB_GPIO, GPIO_QUAL_SYNC);
+
+	//
+	// EPWM4 -> FAN2_PWM Pinmux
+	//
+	GPIO_setPinConfig(FAN2_PWM_EPWMA_PIN_CONFIG);
+	GPIO_setPadConfig(FAN2_PWM_EPWMA_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(FAN2_PWM_EPWMA_GPIO, GPIO_QUAL_SYNC);
+
+	//
+	// EPWM5 -> PWM_SRA Pinmux
+	//
+	GPIO_setPinConfig(PWM_SRA_EPWMA_PIN_CONFIG);
+	GPIO_setPadConfig(PWM_SRA_EPWMA_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(PWM_SRA_EPWMA_GPIO, GPIO_QUAL_SYNC);
+
+	//
+	// EPWM6 -> FAN1_PWM Pinmux
+	//
+	GPIO_setPinConfig(FAN1_PWM_EPWMA_PIN_CONFIG);
+	GPIO_setPadConfig(FAN1_PWM_EPWMA_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(FAN1_PWM_EPWMA_GPIO, GPIO_QUAL_SYNC);
+
+	//
+	// EPWM3 -> PWM_SRB Pinmux
+	//
+	GPIO_setPinConfig(PWM_SRB_EPWMA_PIN_CONFIG);
+	GPIO_setPadConfig(PWM_SRB_EPWMA_GPIO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(PWM_SRB_EPWMA_GPIO, GPIO_QUAL_SYNC);
+
+	// GPIO5 -> HW_PROT_RESET Pinmux
+	GPIO_setPinConfig(GPIO_5_GPIO5);
+	// GPIO13 -> I_SHARE_RLY Pinmux
+	GPIO_setPinConfig(GPIO_13_GPIO13);
+	// GPIO11 -> TO_CB1_A2D_EN_IO Pinmux
+	GPIO_setPinConfig(GPIO_11_GPIO11);
+	// GPIO16 -> IO_TO_CB1_XRS Pinmux
+	GPIO_setPinConfig(GPIO_16_GPIO16);
+	// GPIO25 -> IO_TO_CB1_BOOT1 Pinmux
+	GPIO_setPinConfig(GPIO_25_GPIO25);
+	// GPIO33 -> IO_TO_CB1_BOOT0 Pinmux
+	GPIO_setPinConfig(GPIO_33_GPIO33);
+	// GPIO39 -> SYN_START Pinmux
+	GPIO_setPinConfig(GPIO_39_GPIO39);
+	// GPIO30 -> Pulse_Mgmt_L Pinmux
+	GPIO_setPinConfig(GPIO_30_GPIO30);
+
+}
+
+//*****************************************************************************
+//
+// EPWM Configurations
+//
+//*****************************************************************************
+void EPWM_init(){
+    EPWM_setClockPrescaler(LLC_PWM1_PWM3_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
+    EPWM_setTimeBasePeriod(LLC_PWM1_PWM3_BASE, 416);	
+    EPWM_setTimeBaseCounter(LLC_PWM1_PWM3_BASE, 0);	
+    EPWM_setTimeBaseCounterMode(LLC_PWM1_PWM3_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
+    EPWM_disablePhaseShiftLoad(LLC_PWM1_PWM3_BASE);	
+    EPWM_setPhaseShift(LLC_PWM1_PWM3_BASE, 0);	
+    EPWM_setCounterCompareValue(LLC_PWM1_PWM3_BASE, EPWM_COUNTER_COMPARE_A, 208);	
+    EPWM_setCounterCompareShadowLoadMode(LLC_PWM1_PWM3_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setCounterCompareValue(LLC_PWM1_PWM3_BASE, EPWM_COUNTER_COMPARE_B, 0);	
+    EPWM_setCounterCompareShadowLoadMode(LLC_PWM1_PWM3_BASE, EPWM_COUNTER_COMPARE_B, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(LLC_PWM1_PWM3_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setDeadBandDelayPolarity(LLC_PWM1_PWM3_BASE, EPWM_DB_FED, EPWM_DB_POLARITY_ACTIVE_LOW);	
+    EPWM_setDeadBandDelayMode(LLC_PWM1_PWM3_BASE, EPWM_DB_RED, true);	
+    EPWM_setRisingEdgeDelayCountShadowLoadMode(LLC_PWM1_PWM3_BASE, EPWM_RED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableRisingEdgeDelayCountShadowLoadMode(LLC_PWM1_PWM3_BASE);	
+    EPWM_setRisingEdgeDelayCount(LLC_PWM1_PWM3_BASE, 20);	
+    EPWM_setDeadBandDelayMode(LLC_PWM1_PWM3_BASE, EPWM_DB_FED, true);	
+    EPWM_setFallingEdgeDelayCountShadowLoadMode(LLC_PWM1_PWM3_BASE, EPWM_FED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableFallingEdgeDelayCountShadowLoadMode(LLC_PWM1_PWM3_BASE);	
+    EPWM_setFallingEdgeDelayCount(LLC_PWM1_PWM3_BASE, 20);	
+    EPWM_setClockPrescaler(LLC_PWM2_PWM4_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
+    EPWM_setTimeBasePeriod(LLC_PWM2_PWM4_BASE, 416);	
+    EPWM_setTimeBaseCounter(LLC_PWM2_PWM4_BASE, 0);	
+    EPWM_setTimeBaseCounterMode(LLC_PWM2_PWM4_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
+    EPWM_disablePhaseShiftLoad(LLC_PWM2_PWM4_BASE);	
+    EPWM_setPhaseShift(LLC_PWM2_PWM4_BASE, 0);	
+    EPWM_setCounterCompareValue(LLC_PWM2_PWM4_BASE, EPWM_COUNTER_COMPARE_A, 208);	
+    EPWM_setCounterCompareShadowLoadMode(LLC_PWM2_PWM4_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setCounterCompareValue(LLC_PWM2_PWM4_BASE, EPWM_COUNTER_COMPARE_B, 0);	
+    EPWM_setCounterCompareShadowLoadMode(LLC_PWM2_PWM4_BASE, EPWM_COUNTER_COMPARE_B, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(LLC_PWM2_PWM4_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setDeadBandDelayPolarity(LLC_PWM2_PWM4_BASE, EPWM_DB_FED, EPWM_DB_POLARITY_ACTIVE_LOW);	
+    EPWM_setDeadBandDelayMode(LLC_PWM2_PWM4_BASE, EPWM_DB_RED, true);	
+    EPWM_setRisingEdgeDelayCountShadowLoadMode(LLC_PWM2_PWM4_BASE, EPWM_RED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableRisingEdgeDelayCountShadowLoadMode(LLC_PWM2_PWM4_BASE);	
+    EPWM_setRisingEdgeDelayCount(LLC_PWM2_PWM4_BASE, 20);	
+    EPWM_setDeadBandDelayMode(LLC_PWM2_PWM4_BASE, EPWM_DB_FED, true);	
+    EPWM_setFallingEdgeDelayCountShadowLoadMode(LLC_PWM2_PWM4_BASE, EPWM_FED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableFallingEdgeDelayCountShadowLoadMode(LLC_PWM2_PWM4_BASE);	
+    EPWM_setFallingEdgeDelayCount(LLC_PWM2_PWM4_BASE, 20);	
+    EPWM_setClockPrescaler(FAN2_PWM_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
+    EPWM_setTimeBasePeriod(FAN2_PWM_BASE, 2000);	
+    EPWM_setTimeBaseCounter(FAN2_PWM_BASE, 0);	
+    EPWM_setTimeBaseCounterMode(FAN2_PWM_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
+    EPWM_disablePhaseShiftLoad(FAN2_PWM_BASE);	
+    EPWM_setPhaseShift(FAN2_PWM_BASE, 0);	
+    EPWM_setCounterCompareValue(FAN2_PWM_BASE, EPWM_COUNTER_COMPARE_A, 1000);	
+    EPWM_setCounterCompareShadowLoadMode(FAN2_PWM_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setCounterCompareValue(FAN2_PWM_BASE, EPWM_COUNTER_COMPARE_B, 0);	
+    EPWM_setCounterCompareShadowLoadMode(FAN2_PWM_BASE, EPWM_COUNTER_COMPARE_B, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(FAN2_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setRisingEdgeDelayCountShadowLoadMode(FAN2_PWM_BASE, EPWM_RED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableRisingEdgeDelayCountShadowLoadMode(FAN2_PWM_BASE);	
+    EPWM_setFallingEdgeDelayCountShadowLoadMode(FAN2_PWM_BASE, EPWM_FED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableFallingEdgeDelayCountShadowLoadMode(FAN2_PWM_BASE);	
+    EPWM_setClockPrescaler(PWM_SRA_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
+    EPWM_setTimeBasePeriod(PWM_SRA_BASE, 416);	
+    EPWM_setTimeBaseCounter(PWM_SRA_BASE, 0);	
+    EPWM_setTimeBaseCounterMode(PWM_SRA_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
+    EPWM_disablePhaseShiftLoad(PWM_SRA_BASE);	
+    EPWM_setPhaseShift(PWM_SRA_BASE, 0);	
+    EPWM_setCounterCompareValue(PWM_SRA_BASE, EPWM_COUNTER_COMPARE_A, 208);	
+    EPWM_setCounterCompareShadowLoadMode(PWM_SRA_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setCounterCompareValue(PWM_SRA_BASE, EPWM_COUNTER_COMPARE_B, 0);	
+    EPWM_setCounterCompareShadowLoadMode(PWM_SRA_BASE, EPWM_COUNTER_COMPARE_B, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(PWM_SRA_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setRisingEdgeDelayCountShadowLoadMode(PWM_SRA_BASE, EPWM_RED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableRisingEdgeDelayCountShadowLoadMode(PWM_SRA_BASE);	
+    EPWM_setFallingEdgeDelayCountShadowLoadMode(PWM_SRA_BASE, EPWM_FED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableFallingEdgeDelayCountShadowLoadMode(PWM_SRA_BASE);	
+    EPWM_setClockPrescaler(FAN1_PWM_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
+    EPWM_setTimeBasePeriod(FAN1_PWM_BASE, 2000);	
+    EPWM_setTimeBaseCounter(FAN1_PWM_BASE, 0);	
+    EPWM_setTimeBaseCounterMode(FAN1_PWM_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
+    EPWM_disablePhaseShiftLoad(FAN1_PWM_BASE);	
+    EPWM_setPhaseShift(FAN1_PWM_BASE, 0);	
+    EPWM_setCounterCompareValue(FAN1_PWM_BASE, EPWM_COUNTER_COMPARE_A, 1000);	
+    EPWM_setCounterCompareShadowLoadMode(FAN1_PWM_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setCounterCompareValue(FAN1_PWM_BASE, EPWM_COUNTER_COMPARE_B, 0);	
+    EPWM_setCounterCompareShadowLoadMode(FAN1_PWM_BASE, EPWM_COUNTER_COMPARE_B, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(FAN1_PWM_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setRisingEdgeDelayCountShadowLoadMode(FAN1_PWM_BASE, EPWM_RED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableRisingEdgeDelayCountShadowLoadMode(FAN1_PWM_BASE);	
+    EPWM_setFallingEdgeDelayCountShadowLoadMode(FAN1_PWM_BASE, EPWM_FED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableFallingEdgeDelayCountShadowLoadMode(FAN1_PWM_BASE);	
+    EPWM_setClockPrescaler(PWM_SRB_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
+    EPWM_setTimeBasePeriod(PWM_SRB_BASE, 416);	
+    EPWM_setTimeBaseCounter(PWM_SRB_BASE, 0);	
+    EPWM_setTimeBaseCounterMode(PWM_SRB_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
+    EPWM_disablePhaseShiftLoad(PWM_SRB_BASE);	
+    EPWM_setPhaseShift(PWM_SRB_BASE, 0);	
+    EPWM_setCounterCompareValue(PWM_SRB_BASE, EPWM_COUNTER_COMPARE_A, 208);	
+    EPWM_setCounterCompareShadowLoadMode(PWM_SRB_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setCounterCompareValue(PWM_SRB_BASE, EPWM_COUNTER_COMPARE_B, 0);	
+    EPWM_setCounterCompareShadowLoadMode(PWM_SRB_BASE, EPWM_COUNTER_COMPARE_B, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_HIGH, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_LOW, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_A, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_ZERO);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPA);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPB);	
+    EPWM_setActionQualifierAction(PWM_SRB_BASE, EPWM_AQ_OUTPUT_B, EPWM_AQ_OUTPUT_NO_CHANGE, EPWM_AQ_OUTPUT_ON_TIMEBASE_DOWN_CMPB);	
+    EPWM_setRisingEdgeDelayCountShadowLoadMode(PWM_SRB_BASE, EPWM_RED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableRisingEdgeDelayCountShadowLoadMode(PWM_SRB_BASE);	
+    EPWM_setFallingEdgeDelayCountShadowLoadMode(PWM_SRB_BASE, EPWM_FED_LOAD_ON_CNTR_ZERO);	
+    EPWM_disableFallingEdgeDelayCountShadowLoadMode(PWM_SRB_BASE);	
+}
+
+//*****************************************************************************
+//
+// GPIO Configurations
+//
+//*****************************************************************************
+void GPIO_init(){
+	HW_PROT_RESET_init();
+	I_SHARE_RLY_init();
+	TO_CB1_A2D_EN_IO_init();
+	IO_TO_CB1_XRS_init();
+	IO_TO_CB1_BOOT1_init();
+	IO_TO_CB1_BOOT0_init();
+	SYN_START_init();
+	Pulse_Mgmt_L_init();
+}
+
+void HW_PROT_RESET_init(){
+	GPIO_writePin(HW_PROT_RESET, 0);
+	GPIO_setPadConfig(HW_PROT_RESET, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(HW_PROT_RESET, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(HW_PROT_RESET, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(HW_PROT_RESET, GPIO_CORE_CPU1);
+}
+void I_SHARE_RLY_init(){
+	GPIO_writePin(I_SHARE_RLY, 0);
+	GPIO_setPadConfig(I_SHARE_RLY, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(I_SHARE_RLY, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(I_SHARE_RLY, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(I_SHARE_RLY, GPIO_CORE_CPU1);
+}
+void TO_CB1_A2D_EN_IO_init(){
+	GPIO_writePin(TO_CB1_A2D_EN_IO, 0);
+	GPIO_setPadConfig(TO_CB1_A2D_EN_IO, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(TO_CB1_A2D_EN_IO, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(TO_CB1_A2D_EN_IO, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(TO_CB1_A2D_EN_IO, GPIO_CORE_CPU1);
+}
+void IO_TO_CB1_XRS_init(){
+	GPIO_writePin(IO_TO_CB1_XRS, 0);
+	GPIO_setPadConfig(IO_TO_CB1_XRS, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(IO_TO_CB1_XRS, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(IO_TO_CB1_XRS, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(IO_TO_CB1_XRS, GPIO_CORE_CPU1);
+}
+void IO_TO_CB1_BOOT1_init(){
+	GPIO_writePin(IO_TO_CB1_BOOT1, 0);
+	GPIO_setPadConfig(IO_TO_CB1_BOOT1, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(IO_TO_CB1_BOOT1, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(IO_TO_CB1_BOOT1, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(IO_TO_CB1_BOOT1, GPIO_CORE_CPU1);
+}
+void IO_TO_CB1_BOOT0_init(){
+	GPIO_writePin(IO_TO_CB1_BOOT0, 0);
+	GPIO_setPadConfig(IO_TO_CB1_BOOT0, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(IO_TO_CB1_BOOT0, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(IO_TO_CB1_BOOT0, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(IO_TO_CB1_BOOT0, GPIO_CORE_CPU1);
+}
+void SYN_START_init(){
+	GPIO_writePin(SYN_START, 0);
+	GPIO_setPadConfig(SYN_START, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(SYN_START, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(SYN_START, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(SYN_START, GPIO_CORE_CPU1);
+}
+void Pulse_Mgmt_L_init(){
+	GPIO_writePin(Pulse_Mgmt_L, 0);
+	GPIO_setPadConfig(Pulse_Mgmt_L, GPIO_PIN_TYPE_STD);
+	GPIO_setQualificationMode(Pulse_Mgmt_L, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(Pulse_Mgmt_L, GPIO_DIR_MODE_OUT);
+	GPIO_setControllerCore(Pulse_Mgmt_L, GPIO_CORE_CPU1);
+}
+
+//*****************************************************************************
+//
+// SYNC Scheme Configurations
+//
+//*****************************************************************************
+void SYNC_init(){
+	SysCtl_setSyncOutputConfig(SYSCTL_SYNC_OUT_SRC_EPWM1SYNCOUT);
+	//
+	// For EPWM1, the sync input is: SYSCTL_SYNC_IN_SRC_EXTSYNCIN1
+	//
+	SysCtl_setSyncInputConfig(SYSCTL_SYNC_IN_EPWM4, SYSCTL_SYNC_IN_SRC_EPWM1SYNCOUT);
+	SysCtl_setSyncInputConfig(SYSCTL_SYNC_IN_EPWM7, SYSCTL_SYNC_IN_SRC_EPWM1SYNCOUT);
+	SysCtl_setSyncInputConfig(SYSCTL_SYNC_IN_ECAP1, SYSCTL_SYNC_IN_SRC_EPWM1SYNCOUT);
+	SysCtl_setSyncInputConfig(SYSCTL_SYNC_IN_ECAP4, SYSCTL_SYNC_IN_SRC_EPWM1SYNCOUT);
+	SysCtl_setSyncInputConfig(SYSCTL_SYNC_IN_ECAP6, SYSCTL_SYNC_IN_SRC_EPWM1SYNCOUT);
+	//
+	// SOCA
+	//
+	SysCtl_enableExtADCSOCSource(0);
+	//
+	// SOCB
+	//
+	SysCtl_enableExtADCSOCSource(0);
+}

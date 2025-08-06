@@ -1,0 +1,149 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "F28004x" --package "F28004x_100PZ" --part "F28004x_100PZ" --context "system" --product "C2000WARE@5.02.00.00"
+ * @versions {"tool":"1.20.0+3587"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const epwm  = scripting.addModule("/driverlib/epwm.js", {}, false);
+const epwm1 = epwm.addInstance();
+const epwm2 = epwm.addInstance();
+const epwm3 = epwm.addInstance();
+const epwm4 = epwm.addInstance();
+const epwm5 = epwm.addInstance();
+const epwm6 = epwm.addInstance();
+const gpio  = scripting.addModule("/driverlib/gpio.js", {}, false);
+const gpio1 = gpio.addInstance();
+const gpio2 = gpio.addInstance();
+const gpio3 = gpio.addInstance();
+const gpio4 = gpio.addInstance();
+const gpio5 = gpio.addInstance();
+const gpio6 = gpio.addInstance();
+const gpio7 = gpio.addInstance();
+const gpio8 = gpio.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+epwm1.epwmTimebase_hsClockDiv                                    = "EPWM_HSCLOCK_DIVIDER_1";
+epwm1.$name                                                      = "LLC_PWM1_PWM3";
+epwm1.epwmTimebase_counterMode                                   = "EPWM_COUNTER_MODE_UP_DOWN";
+epwm1.epwmDeadband_polarityFED                                   = "EPWM_DB_POLARITY_ACTIVE_LOW";
+epwm1.epwmDeadband_delayRED                                      = 20;
+epwm1.epwmDeadband_delayFED                                      = 20;
+epwm1.epwmDeadband_enableRED                                     = true;
+epwm1.epwmDeadband_enableFED                                     = true;
+epwm1.epwmCounterCompare_cmpA                                    = 208;
+epwm1.epwmTimebase_period                                        = 416;
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA   = "EPWM_AQ_OUTPUT_HIGH";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_DOWN_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm1.epwm.$assign                                               = "EPWM1";
+epwm1.epwm.epwm_aPin.$assign                                     = "GPIO0";
+epwm1.epwm.epwm_bPin.$assign                                     = "GPIO1";
+
+epwm2.epwmTimebase_hsClockDiv                                    = "EPWM_HSCLOCK_DIVIDER_1";
+epwm2.epwmTimebase_counterMode                                   = "EPWM_COUNTER_MODE_UP_DOWN";
+epwm2.$name                                                      = "LLC_PWM2_PWM4";
+epwm2.epwmDeadband_enableRED                                     = true;
+epwm2.epwmDeadband_enableFED                                     = true;
+epwm2.epwmDeadband_delayRED                                      = 20;
+epwm2.epwmDeadband_delayFED                                      = 20;
+epwm2.epwmCounterCompare_cmpA                                    = 208;
+epwm2.epwmTimebase_period                                        = 416;
+epwm2.epwmDeadband_polarityFED                                   = "EPWM_DB_POLARITY_ACTIVE_LOW";
+epwm2.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA   = "EPWM_AQ_OUTPUT_HIGH";
+epwm2.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_DOWN_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm2.epwm.$assign                                               = "EPWM2";
+epwm2.epwm.epwm_aPin.$assign                                     = "GPIO2";
+epwm2.epwm.epwm_bPin.$assign                                     = "GPIO3";
+
+epwm3.$name                                                      = "FAN2_PWM";
+epwm3.useCase                                                    = "CUSTOM";
+epwm3.useInterfacePins                                           = ["EPWM#_A"];
+epwm3.epwmTimebase_hsClockDiv                                    = "EPWM_HSCLOCK_DIVIDER_1";
+epwm3.epwmTimebase_counterMode                                   = "EPWM_COUNTER_MODE_UP_DOWN";
+epwm3.epwmTimebase_period                                        = 2000;
+epwm3.epwmCounterCompare_cmpA                                    = 1000;
+epwm3.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA   = "EPWM_AQ_OUTPUT_HIGH";
+epwm3.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_DOWN_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm3.epwm.$assign                                               = "EPWM4";
+epwm3.epwm.epwm_aPin.$assign                                     = "GPIO6";
+
+epwm4.$name                                                      = "PWM_SRA";
+epwm4.useCase                                                    = "CUSTOM";
+epwm4.useInterfacePins                                           = ["EPWM#_A"];
+epwm4.epwmTimebase_hsClockDiv                                    = "EPWM_HSCLOCK_DIVIDER_1";
+epwm4.epwmTimebase_counterMode                                   = "EPWM_COUNTER_MODE_UP_DOWN";
+epwm4.epwmCounterCompare_cmpA                                    = 208;
+epwm4.epwmTimebase_period                                        = 416;
+epwm4.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA   = "EPWM_AQ_OUTPUT_HIGH";
+epwm4.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_DOWN_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm4.epwm.$assign                                               = "EPWM5";
+epwm4.epwm.epwm_aPin.$assign                                     = "GPIO8";
+
+epwm5.$name                                                      = "FAN1_PWM";
+epwm5.useCase                                                    = "CUSTOM";
+epwm5.useInterfacePins                                           = ["EPWM#_A"];
+epwm5.epwmTimebase_hsClockDiv                                    = "EPWM_HSCLOCK_DIVIDER_1";
+epwm5.epwmTimebase_counterMode                                   = "EPWM_COUNTER_MODE_UP_DOWN";
+epwm5.epwmTimebase_period                                        = 2000;
+epwm5.epwmCounterCompare_cmpA                                    = 1000;
+epwm5.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA   = "EPWM_AQ_OUTPUT_HIGH";
+epwm5.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_DOWN_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm5.epwm.$assign                                               = "EPWM6";
+epwm5.epwm.epwm_aPin.$assign                                     = "GPIO10";
+
+epwm6.$name                                                      = "PWM_SRB";
+epwm6.epwmTimebase_hsClockDiv                                    = "EPWM_HSCLOCK_DIVIDER_1";
+epwm6.epwmTimebase_counterMode                                   = "EPWM_COUNTER_MODE_UP_DOWN";
+epwm6.useCase                                                    = "CUSTOM";
+epwm6.useInterfacePins                                           = ["EPWM#_A"];
+epwm6.epwmTimebase_period                                        = 416;
+epwm6.epwmCounterCompare_cmpA                                    = 208;
+epwm6.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA   = "EPWM_AQ_OUTPUT_HIGH";
+epwm6.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_DOWN_CMPA = "EPWM_AQ_OUTPUT_LOW";
+epwm6.epwm.$assign                                               = "EPWM3";
+epwm6.epwm.epwm_aPin.$assign                                     = "GPIO4";
+
+gpio1.$name             = "HW_PROT_RESET";
+gpio1.direction         = "GPIO_DIR_MODE_OUT";
+gpio1.writeInitialValue = true;
+gpio1.gpioPin.$assign   = "GPIO5";
+
+gpio2.$name             = "I_SHARE_RLY";
+gpio2.direction         = "GPIO_DIR_MODE_OUT";
+gpio2.writeInitialValue = true;
+gpio2.gpioPin.$assign   = "GPIO13";
+
+gpio3.$name             = "TO_CB1_A2D_EN_IO";
+gpio3.direction         = "GPIO_DIR_MODE_OUT";
+gpio3.writeInitialValue = true;
+gpio3.gpioPin.$assign   = "GPIO11";
+
+gpio4.$name             = "IO_TO_CB1_XRS";
+gpio4.direction         = "GPIO_DIR_MODE_OUT";
+gpio4.writeInitialValue = true;
+gpio4.gpioPin.$assign   = "GPIO16";
+
+gpio5.$name             = "IO_TO_CB1_BOOT1";
+gpio5.direction         = "GPIO_DIR_MODE_OUT";
+gpio5.writeInitialValue = true;
+gpio5.gpioPin.$assign   = "GPIO25";
+
+gpio6.$name             = "IO_TO_CB1_BOOT0";
+gpio6.direction         = "GPIO_DIR_MODE_OUT";
+gpio6.writeInitialValue = true;
+gpio6.gpioPin.$assign   = "GPIO33";
+
+gpio7.$name             = "SYN_START";
+gpio7.direction         = "GPIO_DIR_MODE_OUT";
+gpio7.writeInitialValue = true;
+gpio7.gpioPin.$assign   = "GPIO39";
+
+gpio8.$name             = "Pulse_Mgmt_L";
+gpio8.direction         = "GPIO_DIR_MODE_OUT";
+gpio8.writeInitialValue = true;
+gpio8.gpioPin.$assign   = "GPIO30";
